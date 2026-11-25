@@ -1,0 +1,17 @@
+# Данные конвейера (приватные аудио и заметки) — никогда не коммитить
+data/
+
+# Секреты
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Модельные кэши faster-whisper
+*.bin
