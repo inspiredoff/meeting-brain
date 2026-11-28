@@ -1,0 +1,42 @@
+[project]
+name = "meeting-brain"
+version = "0.1.0"
+description = "Конвейер обработки записей встреч: приём аудио, локальная транскрибация (faster-whisper), черновые заметки"
+readme = "README.md"
+requires-python = "==3.12.*"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.32",
+    # faster-whisper 1.2.1 вызывает av.open(metadata_errors=...), которого нет
+    # в PyAV 16+; cp312-колёса на зеркале — до 14.2.0 включительно.
+    "av>=11,<14.3",
+    "faster-whisper>=1.1",
+    "python-multipart>=0.0.17",
+    "pydantic-settings>=2.6",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.8",
+    "httpx>=0.27",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["server"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+# _bmad/ и _bmad-output/ — вендоренный фреймворк BMAD, не код проекта
+extend-exclude = ["_bmad", "_bmad-output"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
